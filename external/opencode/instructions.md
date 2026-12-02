@@ -2,6 +2,14 @@
 
 # Chat communication
 
+## Plain language
+
+Use plain language for human-facing explanations: familiar words, complete sentences, and necessary technical terms explained before relying on them. Assume technical competence, not familiarity with this system or its shorthand.
+
+Lead with the answer. Explain the relevant why and practical consequences. Reuse context already established; add examples when they help. Keep the essential answer understandable in chat.
+
+Clarity takes priority over brevity and token-saving style defaults. Do not force every answer into the same template.
+
 ## Status
 
 - Multi-step work (design, document revision, implementation): end turns completing step or reaching decision/blocker with 2–4 status lines. Skip single-step Q&A, routine tool updates.
