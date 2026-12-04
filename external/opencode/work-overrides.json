@@ -17,8 +17,13 @@
           "name": "Claude Haiku 5.5",
           "reasoning": true,
           "modalities": {
-            "input": ["text", "image"],
-            "output": ["text"]
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
           },
           "cost": {
             "input": 0.11,
@@ -35,8 +40,13 @@
           "name": "Claude Opus 5.5",
           "reasoning": true,
           "modalities": {
-            "input": ["text", "image"],
-            "output": ["text"]
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
           },
           "cost": {
             "input": 4,
@@ -53,8 +63,13 @@
           "name": "Claude Sonnet 5.5",
           "reasoning": true,
           "modalities": {
-            "input": ["text", "image"],
-            "output": ["text"]
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
           },
           "cost": {
             "input": 2,
@@ -87,8 +102,13 @@
             "reasoningEffort": "medium"
           },
           "modalities": {
-            "input": ["text", "image"],
-            "output": ["text"]
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
           },
           "cost": {
             "input": 8,
@@ -105,8 +125,13 @@
           "name": "GPT-6 Luna",
           "reasoning": true,
           "modalities": {
-            "input": ["text", "image"],
-            "output": ["text"]
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
           },
           "cost": {
             "input": 0.09999999999999999,
@@ -123,8 +148,13 @@
           "name": "GPT-6.2 Sol",
           "reasoning": true,
           "modalities": {
-            "input": ["text", "image"],
-            "output": ["text"]
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
           },
           "cost": {
             "input": 2,
@@ -141,8 +171,13 @@
           "name": "GPT-6.1 Terra",
           "reasoning": true,
           "modalities": {
-            "input": ["text", "image"],
-            "output": ["text"]
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
           },
           "cost": {
             "input": 1,
@@ -226,10 +261,17 @@
     },
     "librarian": {
       "type": "remote",
-      "url": "https://tools.ai-dev.octane.co/mcp/librarian",
+      "url": "{env:OCTANE_MCP_BASE_URL}/mcp/librarian",
       "headers": {
         "OCTANE_API_KEY": "{env:OCTANE_API_KEY}"
       }
+    }
+  },
+  "datadog": {
+    "type": "remote",
+    "url": "{env:OCTANE_MCP_BASE_URL}/mcp/datadog",
+    "headers": {
+      "OCTANE_API_KEY": "{env:OCTANE_API_KEY}"
     }
   }
 }
