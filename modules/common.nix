@@ -44,7 +44,7 @@ in
     pkgs.nil
     pkgs.nixfmt
     (unstablePkgs.opencode.overrideAttrs (old: {
-      node_modules = old.node_modules.overrideAttrs (deps: {
+      bunDeps = old.bunDeps.overrideAttrs (deps: {
         # Nix builders do not inherit the shell's certificate configuration.
         env = (deps.env or { }) // {
           NODE_EXTRA_CA_CERTS = builtins.path {

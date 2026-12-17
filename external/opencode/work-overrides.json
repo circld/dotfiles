@@ -95,8 +95,8 @@
         "chunkTimeout": 180000
       },
       "models": {
-        "gpt-6.2-astra": {
-          "name": "GPT-6.2 Astra",
+        "gpt-6.3-astra": {
+          "name": "GPT-6.3 Astra",
           "reasoning": true,
           "settings": {
             "reasoningEffort": "medium"
@@ -265,13 +265,13 @@
       "headers": {
         "OCTANE_API_KEY": "{env:OCTANE_API_KEY}"
       }
-    }
-  },
-  "datadog": {
-    "type": "remote",
-    "url": "{env:OCTANE_MCP_BASE_URL}/mcp/datadog",
-    "headers": {
-      "OCTANE_API_KEY": "{env:OCTANE_API_KEY}"
+    },
+    "datadog": {
+      "type": "remote",
+      "url": "{env:OCTANE_MCP_BASE_URL}/mcp/datadog",
+      "headers": {
+        "OCTANE_API_KEY": "{env:OCTANE_API_KEY}"
+      }
     }
   }
 }
