@@ -9,6 +9,4 @@ arguments:
 
 Debug the following issue: $ARGUMENTS
 
-Load the systematic-debugging skill and follow it. Do not propose fixes until root cause is identified.
-
-When creating a failing test case (Phase 4), follow TDD methodology.
+Load the diagnosing-bugs skill and follow it.

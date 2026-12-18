@@ -16,6 +16,7 @@ let
   # never clobbers local hacking on the clone.
   cavemanCheckoutDir = "${config.home.homeDirectory}/code/caveman";
   cavemanRev = "v1.9.1";
+  mattPocockSkillsCheckoutDir = "${config.home.homeDirectory}/code/mattpocock-skills";
 in
 {
   # You should not change this value, even if you update Home Manager. If you do
@@ -117,6 +118,18 @@ in
         https://github.com/JuliusBrussee/caveman.git "${cavemanCheckoutDir}"
     fi
   '';
+
+  home.activation.cloneMattPocockSkills =
+    lib.hm.dag.entryBetween [ "linkGeneration" ] [ "writeBoundary" ]
+      ''
+        checkout=${lib.escapeShellArg mattPocockSkillsCheckoutDir}
+        if [ ! -e "$checkout" ] && [ ! -L "$checkout" ]; then
+          run ${pkgs.git}/bin/git clone https://github.com/mattpocock/skills.git "$checkout"
+        elif [ ! -e "$checkout/.git" ] || [ ! -d "$checkout/skills/engineering" ] || [ ! -d "$checkout/skills/productivity" ]; then
+          echo "Expected a Matt Pocock skills checkout at $checkout. Move the existing path aside and rerun home-manager switch." >&2
+          exit 1
+        fi
+      '';
 
   # Vendored from QingYunA/answer-me-with-html at af0239c9f1d1f061870d6c592f09f87acec920d1.
   # Pinned: update_check off stops the background GitHub fetch and update prompts.

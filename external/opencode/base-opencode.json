@@ -3,11 +3,11 @@
   "instructions": [
     "~/code/caveman/src/rules/caveman-activate.md"
   ],
-  "skills": {
-    "paths": [
-      "~/code/caveman/skills"
-    ]
-  },
+  "skills": [
+    "~/code/caveman/skills",
+    "~/code/mattpocock-skills/skills/engineering",
+    "~/code/mattpocock-skills/skills/productivity"
+  ],
   "plugins": [
     "@dietrichgebert/ponytail",
     "~/code/caveman/src/plugins/opencode"
