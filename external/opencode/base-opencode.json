@@ -1,15 +1,12 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "instructions": [
-    "~/code/caveman/src/rules/caveman-activate.md"
-  ],
   "skills": [
-    "~/code/caveman/skills",
+    "~/.config/opencode/vendor/caveman/skills",
     "~/code/mattpocock-skills/skills/engineering",
     "~/code/mattpocock-skills/skills/productivity"
   ],
   "plugins": [
-    "@dietrichgebert/ponytail",
-    "~/code/caveman/src/plugins/opencode"
+    "@dietrichgebert/ponytail@5.4.0",
+    "{env:HOME}/.config/opencode/vendor/caveman/src/plugins/opencode"
   ]
 }

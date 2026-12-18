@@ -9,13 +9,12 @@ let
   ln = utils.ln;
   unstablePkgs = import ./unstable-pkgs.nix { inherit pkgs; };
 
-  # caveman (https://github.com/JuliusBrussee/caveman) is referenced by absolute
-  # path from opencode/opencode.json but isn't fetched by Nix (no fixed-output
-  # hash available) — activation clones/pins it into ~/code/caveman instead.
-  # Skips silently if that path is already a dirty/non-caveman checkout, so it
-  # never clobbers local hacking on the clone.
-  cavemanCheckoutDir = "${config.home.homeDirectory}/code/caveman";
-  cavemanRev = "v1.9.1";
+  caveman = builtins.fetchGit {
+    url = "https://github.com/JuliusBrussee/caveman.git";
+    ref = "refs/tags/v5.1.0";
+    rev = "35c0b3066f039a5e49f07faec2585270da15e37f";
+    shallow = true;
+  };
   mattPocockSkillsCheckoutDir = "${config.home.homeDirectory}/code/mattpocock-skills";
 in
 {
@@ -87,7 +86,7 @@ in
     # to use a separate database (opencode-stable.db) from non-nix installs
     # (opencode.db). This flag forces a single db regardless of channel.
     OPENCODE_DISABLE_CHANNEL_DB = "1";
-    CAVEMAN_DEFAULT_MODE = "full";
+    CAVEMAN_DEFAULT_MODE = "caveman";
   };
 
   # Configure HM-managed programs & configuration
@@ -108,16 +107,10 @@ in
     "opencode/skills".source = ln "external/opencode/skills";
     "opencode/themes".source = ln "external/opencode/themes";
     "opencode/tui.json".source = ln "external/opencode/tui.json";
+    "opencode/vendor/caveman".source = caveman.outPath;
     "taskell".source = ln "external/taskell";
     "zellij/themes".source = ln "external/zellij/themes";
   };
-
-  home.activation.cloneCaveman = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    if [ ! -e "${cavemanCheckoutDir}/.git" ]; then
-      $DRY_RUN_CMD ${pkgs.git}/bin/git clone --branch ${cavemanRev} --depth 1 \
-        https://github.com/JuliusBrussee/caveman.git "${cavemanCheckoutDir}"
-    fi
-  '';
 
   home.activation.cloneMattPocockSkills =
     lib.hm.dag.entryBetween [ "linkGeneration" ] [ "writeBoundary" ]
