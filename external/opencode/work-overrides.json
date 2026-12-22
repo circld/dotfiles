@@ -36,8 +36,8 @@
             "output": 128000
           }
         },
-        "claude-opus-5.5": {
-          "name": "Claude Opus 5.5",
+        "claude-opus-5-6": {
+          "name": "Claude Opus 5.6",
           "reasoning": true,
           "modalities": {
             "input": [
@@ -59,8 +59,8 @@
             "output": 128000
           }
         },
-        "claude-sonnet-5-5": {
-          "name": "Claude Sonnet 5.5",
+        "claude-sonnet-5-6": {
+          "name": "Claude Sonnet 5.6",
           "reasoning": true,
           "modalities": {
             "input": [
@@ -74,7 +74,7 @@
           "cost": {
             "input": 2,
             "output": 10,
-            "cache_read": 0.19999999999999998,
+            "cache_read": 0.1,
             "cache_write": 2.5
           },
           "limit": {
@@ -217,7 +217,7 @@
       }
     },
     "code-reviewer": {
-      "model": "octane_llm_proxy_openai/gpt-6.2-sol",
+      "model": "octane_llm_proxy/claude-sonnet-5-6",
       "mode": "subagent",
       "variant": "high"
     },
